@@ -126,3 +126,11 @@ def test_version(capsys):
     with pytest.raises(SystemExit):
         cli.main(["--version"])
     assert "preslice" in capsys.readouterr().out
+
+
+def test_force_color_and_no_color(shop, capsys, monkeypatch):
+    monkeypatch.setenv("FORCE_COLOR", "1")
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    assert "\033[" in run(capsys, "quote", "parts")[1]
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert "\033[" not in run(capsys, "quote", "parts")[1]
