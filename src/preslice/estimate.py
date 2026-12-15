@@ -146,9 +146,10 @@ class Model:
 
 
 def _fit_target(rows: list[list[float]], bases: list[float], ys: list[float]) -> Model:
-    n, k = len(ys), len(rows[0])
+    n = len(ys)
     if n == 0:
         return _unfitted()
+    k = len(rows[0])
 
     def build(idx: list[int]) -> Model:
         if len(idx) >= k + 3:
