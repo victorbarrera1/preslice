@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# Local shop settings and calibration data stay on your machine
+preslice.toml
+preslice-calibration.json
+!examples/**/preslice.toml
+!examples/**/preslice-calibration.json
