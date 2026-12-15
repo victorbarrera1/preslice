@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preslice"
+version = "0.1.0.dev0"
+description = "Quote a 3D print from the STL before you slice it, calibrated to your own printer with the G-code you already have."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Víctor Barrera" }]
+keywords = ["3d-printing", "quote", "cost", "stl", "3mf", "gcode", "fdm", "prusaslicer", "orcaslicer", "bambu", "mcp", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Manufacturing",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+preslice = "preslice.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/victorbarrera1/preslice"
+Issues = "https://github.com/victorbarrera1/preslice/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
