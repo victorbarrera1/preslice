@@ -24,7 +24,11 @@ class ProfileError(ValueError):
 def parse_item(text: str, default_qty: int = 1) -> tuple[Path, int]:
     """``part.stl`` or ``part.stl:4`` (four copies). Paths with a drive letter still work."""
     match = _QTY.match(text)
-    if match and not Path(text).exists():
+    try:
+        exists = Path(text).exists()
+    except OSError:  # Windows refuses ":" in a file name
+        exists = False
+    if match and not exists:
         return Path(match["path"]), int(match["qty"])
     return Path(text), default_qty
 

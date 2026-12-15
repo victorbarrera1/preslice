@@ -142,7 +142,7 @@ def table(report: Report, detail: bool = False, color: bool | None = None) -> st
             ):
                 out.append(f"  {label:<14}{money(value, shop):>16}")
     out.append("")
-    out.append(_paint(f"{report.printer} · {report.material} · {accuracy(report.calibration)}", "90", on))
+    out.append(_paint(f"{report.printer} | {report.material} | {accuracy(report.calibration)}", "90", on))
     if any(not line.estimate.in_range for line in report.lines):
         out.append(_paint("* Bigger or smaller than every part you calibrated with: wider range.", "33", on))
     for path, message in report.errors:
