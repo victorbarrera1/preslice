@@ -1,0 +1,29 @@
+# Example shop: a small print shop selling PLA and PETG parts.
+# Copy it next to your parts and put your own numbers in it.
+
+[shop]
+currency = "USD"
+decimals = 2
+electricity_per_kwh = 0.18
+labor_per_hour = 20
+setup_minutes = 10
+post_minutes_per_part = 2
+failure_rate = 0.05
+markup = 0.40
+minimum_price = 5
+
+[printers.mk4]
+power_w = 120
+price = 1100
+lifetime_hours = 5000
+maintenance_per_hour = 0.05
+
+[materials.pla]
+price_per_kg = 20
+density = 1.24
+waste = 0.05
+
+[materials.petg]
+price_per_kg = 22
+density = 1.27
+waste = 0.05
