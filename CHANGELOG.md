@@ -4,6 +4,8 @@ All notable changes to preslice are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - Mesh measurements from binary and ASCII STL and from 3MF (components, transforms and every build item): volume, flat and side surface area, height and bounding box.
@@ -18,4 +20,5 @@ All notable changes to preslice are documented here. The format follows [Keep a 
 - Examples: twelve parts with their real PrusaSlicer output, and three new parts to quote.
 - CI on Python 3.11 to 3.14 on Linux, plus macOS and Windows.
 
-[Unreleased]: https://github.com/victorbarrera1/preslice/commits/develop
+[Unreleased]: https://github.com/victorbarrera1/preslice/compare/v0.1.0...develop
+[0.1.0]: https://github.com/victorbarrera1/preslice/releases/tag/v0.1.0
