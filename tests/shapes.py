@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import struct
 import zipfile
 from pathlib import Path
@@ -22,11 +23,20 @@ def box(sx: float, sy: float, sz: float, origin=(0.0, 0.0, 0.0)):
     return [(p[a], p[b], p[c]) for a, b, c in faces]
 
 
+def normal(a, b, c):
+    """Unit normal of a triangle. Some readers (PrusaSlicer) reject STLs with zero normals."""
+    u = [b[i] - a[i] for i in range(3)]
+    v = [c[i] - a[i] for i in range(3)]
+    n = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    length = math.sqrt(sum(x * x for x in n)) or 1.0
+    return tuple(x / length for x in n)
+
+
 def binary_stl(triangles) -> bytes:
     out = bytearray(b"preslice test".ljust(80, b" "))
     out += struct.pack("<I", len(triangles))
     for a, b, c in triangles:
-        out += struct.pack("<12fH", 0, 0, 0, *a, *b, *c, 0)
+        out += struct.pack("<12fH", *normal(a, b, c), *a, *b, *c, 0)
     return bytes(out)
 
 

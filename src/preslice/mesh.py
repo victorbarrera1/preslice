@@ -15,6 +15,7 @@ Matrix = tuple[tuple[float, float, float, float], ...]
 
 CORE = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
 PROD = "{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}"
+FLAT = math.cos(math.radians(45))
 IDENTITY: Matrix = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
 
 
@@ -30,6 +31,12 @@ class MeshStats:
     area_mm2: float
     size_mm: Vec
     triangles: int
+    flat_area_mm2: float = 0.0
+
+    @property
+    def side_area_mm2(self) -> float:
+        """Surface that faces sideways (walls), the rest of ``area_mm2``."""
+        return self.area_mm2 - self.flat_area_mm2
 
     @property
     def volume_cm3(self) -> float:
@@ -45,11 +52,16 @@ class MeshStats:
 
 
 def measure(triangles: list[Triangle]) -> MeshStats:
-    """Volume (divergence theorem), surface area and bounding box of a closed mesh."""
+    """Volume (divergence theorem), surface area and bounding box of a closed mesh.
+
+    The surface is split in two: faces within 45 degrees of horizontal (printed as solid
+    top and bottom layers) and the rest (printed as perimeters).
+    """
     if not triangles:
         raise MeshError("the mesh has no triangles")
     volume = 0.0
     area = 0.0
+    flat = 0.0
     lo = [math.inf, math.inf, math.inf]
     hi = [-math.inf, -math.inf, -math.inf]
     for a, b, c in triangles:
@@ -63,13 +75,16 @@ def measure(triangles: list[Triangle]) -> MeshStats:
         cx = u[1] * v[2] - u[2] * v[1]
         cy = u[2] * v[0] - u[0] * v[2]
         cz = u[0] * v[1] - u[1] * v[0]
-        area += math.sqrt(cx * cx + cy * cy + cz * cz) / 2
+        double = math.sqrt(cx * cx + cy * cy + cz * cz)
+        area += double / 2
+        if double and abs(cz) / double > FLAT:
+            flat += double / 2
         for p in (a, b, c):
             for i in range(3):
                 lo[i] = min(lo[i], p[i])
                 hi[i] = max(hi[i], p[i])
     size = (hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2])
-    return MeshStats(abs(volume) / 6, area, size, len(triangles))
+    return MeshStats(abs(volume) / 6, area, size, len(triangles), flat)
 
 
 def load(path: str | Path) -> MeshStats:

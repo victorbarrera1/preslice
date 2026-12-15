@@ -12,6 +12,8 @@ def test_box_volume_area_and_size():
     assert stats.triangles == 12
     assert stats.volume_cm3 == pytest.approx(1)
     assert stats.height_mm == pytest.approx(5)
+    assert stats.flat_area_mm2 == pytest.approx(400)
+    assert stats.side_area_mm2 == pytest.approx(300)
 
 
 def test_volume_does_not_depend_on_position_or_winding():
@@ -59,3 +61,8 @@ def test_rejects_other_formats_and_broken_files(tmp_path):
     for name in ("a.obj", "b.stl", "c.3mf"):
         with pytest.raises(mesh.MeshError):
             mesh.load(tmp_path / name)
+
+
+def test_a_thin_slab_is_mostly_flat_surface():
+    slab = mesh.measure(box(100, 100, 2))
+    assert slab.flat_area_mm2 / slab.area_mm2 > 0.95
